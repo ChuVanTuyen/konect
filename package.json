@@ -1,0 +1,11 @@
+{
+  "name": "konect", "version": "0.1.0", "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "dev": "concurrently -k -n api,blog,chat,admin -c blue,magenta,green,yellow \"npm run dev -w @konect/api\" \"npm run dev -w @konect/blog\" \"npm run dev -w @konect/chat\" \"npm run dev -w @konect/admin\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "~5.8.3" }
+}

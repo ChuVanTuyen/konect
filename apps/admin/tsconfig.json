@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler", "experimentalDecorators": true, "useDefineForClassFields": false, "noEmit": true }, "angularCompilerOptions": { "strictTemplates": true }, "include": ["src/**/*.ts"] }
