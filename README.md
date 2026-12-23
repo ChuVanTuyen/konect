@@ -4,7 +4,7 @@ A TypeScript npm workspace with a Next.js blog, React chat, Angular admin, and E
 
 ## Requirements
 
-Node.js 20.19+, 22.12+, or 24 and npm. Install dependencies with `npm install`.
+Node.js 24 or later and npm. Install dependencies with `npm install`.
 
 ## Development
 
@@ -21,4 +21,12 @@ Run an individual service with `npm run dev -w @konect/api` (or `@konect/blog`, 
 
 Each service with configuration has an `.env.example`. Copy it to `.env` in the same directory to override defaults. The blog reads `API_URL` on the server; chat exposes `VITE_API_URL` to the browser. The admin uses `/api` and its development server proxies requests to the API; change `apps/admin/proxy.conf.json` to use another backend. In production, configure the web server to route `/api` to the API. Update the API's `CORS_ORIGINS` for browser clients served from other origins.
 
-`packages/shared` contains API types and a small client used by the frontends. The API provides starter health, posts, and messages endpoints. Data is held in memory and resets when the API restarts. Chat is a basic HTTP example, not a real-time or persistent messaging system. Authentication, authorization, storage, and production deployment are not included; add these before exposing the applications publicly.
+`packages/shared` contains API types and a small client used by the frontends.
+
+## Backend
+
+The Express API uses a persistent SQLite database (created automatically at `apps/api/data/konect.sqlite`), relational migrations, validated routes, session-based authentication, administrator authorization and structured request logging. The existing blog and chat screens work with the development API. Production requires authentication to send messages by default; the starter chat and admin screens do not yet have authentication UI.
+
+- Run backend integration tests with `npm run test -w @konect/api`.
+- Run the compiled API with `npm run build -w @konect/api` followed by `npm start -w @konect/api`.
+- See [backend architecture and API documentation](docs/backend-architecture.md) for technical decisions, the data model, endpoints, configuration and administrator provisioning.

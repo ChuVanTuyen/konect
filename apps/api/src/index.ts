@@ -1,26 +1,36 @@
 import 'dotenv/config';
-import cors from 'cors';
-import express from 'express';
+import { createApp } from './app.js';
+import { loadConfig } from './config.js';
+import { openDatabase } from './database.js';
 
-const app = express();
-const port = Number(process.env.PORT || 4000);
-const origins = (process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:5173,http://localhost:4200').split(',').map(value => value.trim());
-app.use(cors({ origin: origins }));
-app.use(express.json({ limit: '100kb' }));
-
-const posts = [{ id: 1, title: 'Welcome to Konect', excerpt: 'Your community starts here.' }];
-const messages: { id: number; author: string; text: string }[] = [{ id: 1, author: 'Konect', text: 'Welcome to the conversation!' }];
-app.get('/api/health', (_req, res) => res.json({ status: 'ok', service: 'konect-api' }));
-app.get('/api/posts', (_req, res) => res.json(posts));
-app.get('/api/messages', (_req, res) => res.json(messages));
-app.post('/api/messages', (req, res) => {
-  const { author, text } = req.body ?? {};
-  if (typeof author !== 'string' || typeof text !== 'string' || !author.trim() || !text.trim() || author.length > 80 || text.length > 2000) {
-    res.status(400).json({ error: 'Author and message are required (maximum 80 and 2000 characters).' });
-    return;
-  }
-  const message = { id: (messages.at(-1)?.id ?? 0) + 1, author: author.trim(), text: text.trim() };
-  messages.push(message);
-  res.status(201).json(message);
+const config = loadConfig();
+const database = openDatabase(config.databasePath);
+const server = createApp(config, database).listen(config.port, () => {
+  console.log(JSON.stringify({ event: 'server_started', port: config.port }));
 });
-app.listen(port, () => console.log(`Konect API listening on http://localhost:${port}`));
+server.requestTimeout = 30_000;
+server.headersTimeout = 10_000;
+
+let stopping = false;
+function shutdown(signal: string) {
+  if (stopping) return;
+  stopping = true;
+  console.log(JSON.stringify({ event: 'server_stopping', signal }));
+  const timeout = setTimeout(() => {
+    server.closeAllConnections();
+    process.exit(1);
+  }, 15_000);
+  timeout.unref();
+  server.close(error => {
+    clearTimeout(timeout);
+    database.close();
+    process.exitCode = error ? 1 : 0;
+  });
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+server.on('error', error => {
+  console.error(JSON.stringify({ event: 'server_error', message: error.message }));
+  database.close();
+  process.exitCode = 1;
+});

@@ -7,3 +7,6 @@ coverage/
 .env.local
 .env.*.local
 *.tsbuildinfo
+
+# Local backend database
+apps/api/data/
