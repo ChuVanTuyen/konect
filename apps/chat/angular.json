@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "admin": {
+    "chat": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -17,7 +17,7 @@
             "styles": [
               "src/styles.css"
             ],
-            "outputPath": "dist/admin"
+            "outputPath": "dist/chat"
           },
           "configurations": {
             "production": {
@@ -34,10 +34,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "admin:build:production"
+              "buildTarget": "chat:build:production"
             },
             "development": {
-              "buildTarget": "admin:build:development"
+              "buildTarget": "chat:build:development"
             }
           },
           "defaultConfiguration": "development",

@@ -1,6 +1,23 @@
 {
-  "name": "@konect/admin", "version": "0.1.0", "private": true,
-  "scripts": { "dev": "ng serve --port 4200", "build": "ng build", "typecheck": "tsc --noEmit" },
-  "dependencies": { "@angular/common": "^20.0.0", "@angular/compiler": "^20.0.0", "@angular/core": "^20.0.0", "@angular/platform-browser": "^20.0.0", "@konect/shared": "*", "rxjs": "~7.8.1", "tslib": "^2.8.1", "zone.js": "~0.15.0" },
-  "devDependencies": { "@angular/build": "^20.0.0", "@angular/cli": "^20.0.0", "@angular/compiler-cli": "^20.0.0" }
+  "name": "@konect/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4200 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@konect/shared": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
 }

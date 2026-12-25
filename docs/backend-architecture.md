@@ -9,8 +9,8 @@ Konect has three clients for a single community. The blog lists published storie
 ```mermaid
 flowchart TD
     Blog[Next.js blog] --> API
-    Chat[React chat] --> API
-    Admin[Angular admin] --> API
+    Chat[Angular chat] --> API
+    Admin[React admin] --> API
     API[Express HTTP application]
     API --> Auth[Authentication and sessions]
     API --> Posts[Posts]
